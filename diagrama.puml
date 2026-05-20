@@ -1,0 +1,45 @@
+@startuml
+
+interface Visitor {
+    +visit(Paciente)
+    +visit(Medico)
+    +visit(Enfermeiro)
+}
+
+abstract class Pessoa {
+    -nome : String
+    -idade : int
+    +accept(visitor)
+}
+
+class Paciente {
+    -diagnostico : String
+}
+
+class Medico {
+    -salario : double
+    -especialidade : String
+}
+
+class Enfermeiro {
+    -salario : double
+    -setor : String
+}
+
+class RelatorioVisitor
+class FolhaPagamentoVisitor
+class PermissaoVisitor
+
+Pessoa <|-- Paciente
+Pessoa <|-- Medico
+Pessoa <|-- Enfermeiro
+
+Visitor <|.. RelatorioVisitor
+Visitor <|.. FolhaPagamentoVisitor
+Visitor <|.. PermissaoVisitor
+
+Paciente --> Visitor
+Medico --> Visitor
+Enfermeiro --> Visitor
+
+@enduml
